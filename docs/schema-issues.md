@@ -1,13 +1,13 @@
 # Schema coverage and implementation decisions
 
-The shared directory supplies a hierarchy for all 13 categories. Eight categories currently have hierarchy identifiers and relationships without a record schema. The workbook and PDF give richer supporting context for those categories. Their columns cannot be treated as machine-validated scientific definitions.
+The shared directory supplies a hierarchy for all 13 categories. The search registry currently covers eight categories through their hierarchy identifiers and relationships. The workbook and PDF give richer supporting context for those categories. Their columns cannot be treated as machine-validated scientific definitions.
 
 ## Differences between JSON and supporting documentation
 
 | Area | Observed difference | Prototype handling |
 | --- | --- | --- |
 | Literature | The PDF describes peer review as yes/no. JSON also permits `unknown`. The workbook example DOI is a placeholder outside the JSON pattern. | Use the three-value JSON enumeration and omit mock DOI values. |
-| Keywords | The workbook example shows two rows. The JSON and PDF require five or more. | All mock sources contain at least five. |
+| Keywords | The workbook example shows two rows. The authoritative schema requires at least three. | All mock sources contain at least five. |
 | Material batches | The workbook uses `date_of_pouring_yyyy-mm-dd`, while JSON uses `date_of_pouring_yyyy_mm_dd`. Several categories, including material class, cement type, aggregate type, and fiber type, are described as vocabulary fields in the PDF or workbook but are unconstrained strings in the record JSON. | Preserve exact JSON keys and text operators. The generator uses controlled options declared in the record schemas. |
 | Units | `fiber_volume_fraction` allows decimal or percent in the PDF and carries no unit discriminator in the JSON. The workbook and PDF describe variable units for scalar data and loading rates. | Expose fiber fraction and generic scalar mean for presence checks only. Numeric strength is a separate quantity-specific projection with compatible pressure units. |
 | Geometries | Workbook `specimen_geometry_file_name` and `Notes` differ from JSON `geometry_file_name` and its closed field set. The workbook/PDF vocabulary includes forms such as `dogbone` and notched prism. JSON has `dog_bone` and `notched_beam`. | Use exact JSON fields and options. The PDF p. 23 JSON example contains coordinates and parameters that the geometry record schema cannot accept. Geometry file contents and dimensions remain outside the searchable registry. |

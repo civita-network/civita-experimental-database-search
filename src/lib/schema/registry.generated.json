@@ -1,5 +1,5 @@
 {
-  "generated": "Derived from the shared JSON by scripts/generate-parameter-registry.mjs",
+  "generated": "Derived from Experimental Database JSON by scripts/generate-parameter-registry.mjs",
   "categories": [
     {
       "id": "literature_sources",
@@ -8,7 +8,7 @@
       "example": "SRC0001",
       "description": "Top-level entity representing one publication, report, thesis, dataset, or experimental campaign.",
       "parents": [],
-      "schemaFile": "literature_sources_schema.json"
+      "schemaFile": "literature_sources.schema.json"
     },
     {
       "id": "keywords",
@@ -22,7 +22,7 @@
           "optional": false
         }
       ],
-      "schemaFile": "keywords_schema.json"
+      "schemaFile": "keywords.schema.json"
     },
     {
       "id": "material_batches",
@@ -165,7 +165,7 @@
       "label": "Tests",
       "identifier": "test_id",
       "example": "TST0001",
-      "description": "Experimental test performed on a specimen.",
+      "description": "Definition of an experimental test configuration applied to a specimen configuration; the same test may be repeated, with individual repetition results or aggregate results recorded in data.",
       "parents": [
         {
           "category": "literature_sources",
@@ -217,7 +217,7 @@
       "label": "Data",
       "identifier": "data_id",
       "example": "DAT0001",
-      "description": "Experimental observation or dataset, including scalar quantities, curves, tables, images, videos, and multidimensional fields.",
+      "description": "Experimental observation or dataset associated with a test, including individual repetition results and statistical summaries of multiple specimens; may contain scalar quantities, curves, tables, images, videos, and multidimensional fields.",
       "parents": [
         {
           "category": "tests",
@@ -364,7 +364,7 @@
         "missing"
       ],
       "source": {
-        "file": "keywords_schema.json",
+        "file": "keywords.schema.json",
         "path": "#/items/properties/source_id",
         "kind": "schema"
       }
@@ -375,7 +375,7 @@
       "entityType": "keywords",
       "fieldName": "keyword",
       "label": "Keyword",
-      "description": "Searchable keyword describing materials, specimen types, experimental methods, loading conditions, mechanisms, environmental conditions, measurement techniques, or data modalities associated with the dataset.",
+      "description": "Nonempty scientific keyword allowing Unicode and scientific punctuation, without leading or trailing whitespace.",
       "dataType": "text",
       "schemaType": "string",
       "required": true,
@@ -389,7 +389,7 @@
         "missing"
       ],
       "source": {
-        "file": "keywords_schema.json",
+        "file": "keywords.schema.json",
         "path": "#/items/properties/keyword",
         "kind": "schema"
       }
@@ -414,7 +414,7 @@
         "missing"
       ],
       "source": {
-        "file": "literature_sources_schema.json",
+        "file": "literature_sources.schema.json",
         "path": "#/properties/source_id",
         "kind": "schema"
       }
@@ -428,7 +428,7 @@
       "description": "Type of source. Must correspond to an entry in the controlled vocabulary source_types.json.",
       "dataType": "enum",
       "schemaType": "string",
-      "required": false,
+      "required": true,
       "multiple": false,
       "operators": [
         "eq",
@@ -438,16 +438,16 @@
         "missing"
       ],
       "options": [
-        "journal_article",
-        "conference_paper",
         "book_chapter",
+        "conference_paper",
+        "dataset",
+        "journal_article",
         "phd_thesis",
         "report",
-        "dataset",
         "other"
       ],
       "source": {
-        "file": "literature_sources_schema.json",
+        "file": "literature_sources.schema.json",
         "path": "#/properties/source_type",
         "kind": "schema"
       }
@@ -476,7 +476,7 @@
         "unknown"
       ],
       "source": {
-        "file": "literature_sources_schema.json",
+        "file": "literature_sources.schema.json",
         "path": "#/properties/peer_reviewed",
         "kind": "schema"
       }
@@ -501,7 +501,7 @@
         "missing"
       ],
       "source": {
-        "file": "literature_sources_schema.json",
+        "file": "literature_sources.schema.json",
         "path": "#/properties/title",
         "kind": "schema"
       }
@@ -526,7 +526,7 @@
         "missing"
       ],
       "source": {
-        "file": "literature_sources_schema.json",
+        "file": "literature_sources.schema.json",
         "path": "#/properties/authors",
         "kind": "schema"
       }
@@ -554,7 +554,7 @@
         "missing"
       ],
       "source": {
-        "file": "literature_sources_schema.json",
+        "file": "literature_sources.schema.json",
         "path": "#/properties/year",
         "kind": "schema"
       }
@@ -579,7 +579,7 @@
         "missing"
       ],
       "source": {
-        "file": "literature_sources_schema.json",
+        "file": "literature_sources.schema.json",
         "path": "#/properties/journal_or_publisher",
         "kind": "schema"
       }
@@ -604,7 +604,7 @@
         "missing"
       ],
       "source": {
-        "file": "literature_sources_schema.json",
+        "file": "literature_sources.schema.json",
         "path": "#/properties/volume",
         "kind": "schema"
       }
@@ -629,7 +629,7 @@
         "missing"
       ],
       "source": {
-        "file": "literature_sources_schema.json",
+        "file": "literature_sources.schema.json",
         "path": "#/properties/issue",
         "kind": "schema"
       }
@@ -654,7 +654,7 @@
         "missing"
       ],
       "source": {
-        "file": "literature_sources_schema.json",
+        "file": "literature_sources.schema.json",
         "path": "#/properties/pages",
         "kind": "schema"
       }
@@ -679,7 +679,7 @@
         "missing"
       ],
       "source": {
-        "file": "literature_sources_schema.json",
+        "file": "literature_sources.schema.json",
         "path": "#/properties/doi",
         "kind": "schema"
       }
@@ -704,7 +704,7 @@
         "missing"
       ],
       "source": {
-        "file": "literature_sources_schema.json",
+        "file": "literature_sources.schema.json",
         "path": "#/properties/url",
         "kind": "schema"
       }
@@ -729,7 +729,7 @@
         "missing"
       ],
       "source": {
-        "file": "literature_sources_schema.json",
+        "file": "literature_sources.schema.json",
         "path": "#/properties/institution",
         "kind": "schema"
       }
@@ -754,7 +754,7 @@
         "missing"
       ],
       "source": {
-        "file": "literature_sources_schema.json",
+        "file": "literature_sources.schema.json",
         "path": "#/properties/notes",
         "kind": "schema"
       }

@@ -7,12 +7,12 @@ Indexed **67 record-schema fields** and **8 hierarchy-only identifiers**.
 
 ## Literature sources
 
-Record schema `literature_sources_schema.json`.
+Record schema `literature_sources.schema.json`.
 
 | Field | Search type | Required | Unit | Handling | JSON path |
 | --- | --- | --- | --- | --- | --- |
 | `source_id` | text | Yes | — | — | `#/properties/source_id` |
-| `source_type` | enum | No | — | `journal_article`, `conference_paper`, `book_chapter`, `phd_thesis`, `report`, `dataset`, `other` | `#/properties/source_type` |
+| `source_type` | enum | Yes | — | `book_chapter`, `conference_paper`, `dataset`, `journal_article`, `phd_thesis`, `report`, `other` | `#/properties/source_type` |
 | `peer_reviewed` | enum | No | — | `yes`, `no`, `unknown` | `#/properties/peer_reviewed` |
 | `title` | text | Yes | — | — | `#/properties/title` |
 | `authors` | text | Yes | — | — | `#/properties/authors` |
@@ -28,7 +28,7 @@ Record schema `literature_sources_schema.json`.
 
 ## Keywords
 
-Record schema `keywords_schema.json`.
+Record schema `keywords.schema.json`.
 
 | Field | Search type | Required | Unit | Handling | JSON path |
 | --- | --- | --- | --- | --- | --- |

@@ -1,6 +1,6 @@
-import { readFile, readdir, writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
-import { appRoot, resolveSchemaDirectory } from "./schema-directory.mjs";
+import { appRoot, readRecordSchema, resolveSchemaDirectory } from "./schema-directory.mjs";
 
 const args = process.argv.slice(2);
 const refIndex = args.indexOf("--reference");
@@ -32,14 +32,11 @@ const unitFor = (name) => {
   if (name === "water_binder_ratio") return "dimensionless";
   return [["_kg_m3", "kg/m³"], ["_ml_m3", "mL/m³"], ["_mm", "mm"]].find(([suffix]) => name.endsWith(suffix))?.[1];
 };
-const setupHint = "Clone civita-concrete-database-schema beside the application or specify its location with --reference or CIVITA_SCHEMA_DIR.";
-const entries = await readdir(directory).catch((error) => {
-  throw new Error(`Cannot read the authoritative schema directory at ${directory} (${error.code}). ${setupHint}`);
+const setupHint = "Clone civita-experimental-database-schema with its full history beside the application or specify its location with --reference or CIVITA_SCHEMA_DIR.";
+const hierarchyFile = "database_hierarchy.json";
+const { database_hierarchy: hierarchy } = await readJson(hierarchyFile).catch((error) => {
+  throw new Error(`Cannot read ${hierarchyFile} at ${directory}. ${setupHint}`, { cause: error });
 });
-const files = entries.filter((name) => name.endsWith(".json")).sort();
-const hierarchyFile = files.find((name) => /^database[-_]hierarchy\.json$/.test(name));
-if (!hierarchyFile) throw new Error(`No database hierarchy JSON in ${directory}. ${setupHint}`);
-const { database_hierarchy: hierarchy } = await readJson(hierarchyFile);
 const categories = Object.entries(hierarchy).map(([id, entry]) => {
   const parents = (entry.parents ?? (entry.parent ? [entry.parent] : [])).map((parent) => {
     const category = parent === "source" ? "literature_sources" : parent;
@@ -51,21 +48,21 @@ const categories = Object.entries(hierarchy).map(([id, entry]) => {
   });
   return { id, label: labels[id] ?? title(id), identifier: entry.identifier, example: entry.format, description: entry.description, parents };
 });
-const aliases = { geometry: "geometries" };
+// Keep the prototype's existing entity coverage and generation order.
+const schemaFiles = {
+  geometries: "geometry_schema.json",
+  keywords: "keywords.schema.json",
+  literature_sources: "literature_sources.schema.json",
+  material_batches: "material_batches_schema.json",
+  specimens: "specimens_schema.json",
+};
 const parameters = [];
 const unindexed = [];
-const byCategory = new Map();
-for (const file of files.filter((name) => name !== hierarchyFile)) {
-  const schema = await readJson(file);
-  const stem = file.replace(/_schema\.json$/, "");
-  const category = aliases[stem] ?? stem;
+for (const [category, file] of Object.entries(schemaFiles)) {
+  const schema = readRecordSchema(directory, file);
   const record = schema.type === "array" ? schema.items : schema;
   const basePath = schema.type === "array" ? "#/items/properties" : "#/properties";
-  if (!hierarchy[category] || !record?.properties) {
-    unindexed.push([file, "#", "No recognized entity or record properties"]);
-    continue;
-  }
-  byCategory.set(category, file);
+  if (!hierarchy[category] || !record?.properties) throw new Error(`No recognized entity or record properties in ${file}`);
   for (const [fieldName, definition] of Object.entries(record.properties)) {
     const path = `${basePath}/${fieldName.replace(/~/g, "~0").replace(/\//g, "~1")}`;
     const multiple = definition.type === "array";
@@ -103,8 +100,8 @@ for (const category of categories) {
   });
 }
 const registry = {
-  generated: "Derived from the shared JSON by scripts/generate-parameter-registry.mjs",
-  categories: categories.map((category) => ({ ...category, schemaFile: byCategory.get(category.id) })),
+  generated: "Derived from Experimental Database JSON by scripts/generate-parameter-registry.mjs",
+  categories: categories.map((category) => ({ ...category, schemaFile: schemaFiles[category.id] })),
   parameters,
 };
 const report = [

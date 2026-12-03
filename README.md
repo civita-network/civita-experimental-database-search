@@ -2,7 +2,7 @@
 
 CIVITA stands for Computational Infrastructure for Validation, Integration, Testing, and Assessment. This read-only research prototype supports the Grand Challenge on the Calibration, Validation, and Benchmarking of Concrete Computational Models. Researchers can search across linked scientific records, inspect the evidence for a match, and download the complete source JSON.
 
-The CIVITA Network maintains the search application and the authoritative experimental schema in separate repositories. [Search application](https://github.com/civita-network/civita-concrete-database-search) · [Experimental schema](https://github.com/civita-network/civita-concrete-database-schema)
+The CIVITA Network maintains the search application and the authoritative experimental schema in separate repositories. [Search application](https://github.com/civita-network/civita-experimental-database-search) · [Experimental schema](https://github.com/civita-network/civita-experimental-database-schema)
 
 The separate CIVITA ingestion application prepares and publishes datasets. This workspace uses six synthetic experimental programs with 17 tests and 12 material batches, including a mix design with no associated test. The collection spans compression, three- and four-point bending, direct tension, fiber-reinforced concrete, reinforced members, and extrusion-printed mortar.
 
@@ -31,24 +31,24 @@ The [search semantics](docs/search-semantics.md) define the linked paths, Boolea
 
 ## Authoritative schema
 
-The generated registry derives its category relationships and record fields from `database_hierarchy.json` and the experimental record schemas. The application adds provisional workbook-based fields and demo options in `src/lib/schema/provisional.ts`.
+The generated registry reads category relationships, Literature Sources, Keywords, and Specimens from the Experimental Database schema checkout. It uses the literature source schema builder in that checkout to resolve Literature Source Types. The prototype's geometry and material batch fields continue to use the [historical schema revision](https://github.com/civita-network/civita-experimental-database-schema/tree/4a71713ec0f0e9fc8f1b068d32f228a188a5adf8) that matches its fixtures and search parameters. The application adds provisional workbook-based fields and demo options in `src/lib/schema/provisional.ts`.
 
-For schema maintenance and verification, clone the repositories side by side.
+For schema maintenance and verification, clone the repositories side by side with Git history.
 
 ```text
 Documents/CIVITA/
-├── civita-concrete-database-search/
-└── civita-concrete-database-schema/
+├── civita-experimental-database-search/
+└── civita-experimental-database-schema/
 ```
 
-Schema generation and verification use `--reference <path>` if supplied, then `CIVITA_SCHEMA_DIR`, then `../civita-concrete-database-schema` relative to the application root. Relative override paths are interpreted from the command's working directory. Unit tests use the same environment variable and sibling default.
+Schema generation and verification use `--reference <path>` if supplied, then `CIVITA_SCHEMA_DIR`, then `../civita-experimental-database-schema` relative to the application root. Relative override paths are interpreted from the command's working directory. Unit tests use the same environment variable and sibling default.
 
 Run `schema:check` to compare the committed registry and coverage report with the authoritative schemas without writing files. After an intentional schema or mapping change, run `schema:generate`, review both generated diffs, and run the check again.
 
 ```bash
 npm run schema:check
 npm run schema:generate
-npm run schema:check -- --reference /path/to/civita-concrete-database-schema
+npm run schema:check -- --reference /path/to/civita-experimental-database-schema
 ```
 
 Review the [schema analysis](docs/schema-analysis.md), [generated field inventory](docs/schema-coverage.generated.md), and [coverage issues](docs/schema-issues.md) before updating the mappings.
