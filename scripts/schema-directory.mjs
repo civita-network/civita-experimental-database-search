@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 
 export const appRoot = fileURLToPath(new URL("../", import.meta.url));
 const legacyRevision = "4a71713ec0f0e9fc8f1b068d32f228a188a5adf8";
-const legacyFiles = new Set(["geometry_schema.json", "material_batches_schema.json"]);
+const legacyFiles = new Set(["geometry_schema.json", "material_batches_schema.json", "specimens_schema.json"]);
 
 /** @param {string} [reference] */
 export function resolveSchemaDirectory(reference) {
